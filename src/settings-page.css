@@ -1,0 +1,83 @@
+/* 设置页：样式对齐 NextTodo 原生设置（分组标题 + 圆角卡片行 + 卡片外说明） */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 16px;
+  background: var(--nt-surface, transparent);
+  color: var(--nt-text);
+  font: var(--nt-font-size, 14px)/var(--nt-line-height, 1.5) var(--nt-font, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif);
+}
+.settings { max-width: 640px; margin: 0 auto; }
+
+/* 分组标题 */
+.section {
+  font-weight: 700;
+  font-size: 15px;
+  margin: 20px 2px 8px;
+}
+/* 圆角卡片：开关行 */
+.card {
+  background: var(--nt-group, var(--nt-surface-container));
+  border-radius: var(--nt-radius, 12px);
+  box-shadow: var(--nt-card-edge, 0 0 0 1px var(--nt-outline-variant));
+  overflow: hidden;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  min-height: 56px;
+}
+.label { font-weight: 600; }
+/* 卡片外说明 */
+.desc {
+  color: var(--nt-text-variant);
+  font-size: 12px;
+  margin: 6px 4px 0;
+}
+
+/* 原生组件宿主：固定尺寸、禁止 flex 拉伸，形状交给组件自身 */
+nt-switch {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 51px;
+  height: 31px;
+  min-width: 51px;
+  max-width: 51px;
+}
+nt-switch[checked] { /* 状态由组件内部绘制 */ }
+
+/* 组件未注册时的降级开关：同样固定比例，避免被全局按钮样式压变形 */
+.switch {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 51px !important;
+  width: 51px !important;
+  height: 31px !important;
+  min-width: 51px !important;
+  max-width: 51px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: var(--nt-outline-variant);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background .2s ease;
+}
+.switch .knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: var(--nt-surface-container);
+  box-shadow: 0 1px 3px var(--pet-sh30);
+  transition: transform .2s ease;
+}
+.switch.on { background: var(--nt-primary); }
+.switch.on .knob { transform: translateX(20px); }
+.switch:focus-visible { outline: 2px solid var(--nt-primary); outline-offset: 2px; }

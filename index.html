@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>电子宠物</title>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="device">
+        <!-- 状态区：移到模拟器上方，名字可点击改名，右侧更换/复活 -->
+        <aside class="info shell-card" id="info">
+          <div class="info-head">
+            <button class="info-name" id="infoName" type="button" title="点击修改名字"><span class="nm" id="infoNameText">电子宠物</span><span class="pen">✎</span></button>
+            <div class="info-actions">
+              <button class="info-btn primary" id="petActionBtn" type="button">更换宠物</button>
+            </div>
+          </div>
+          <div class="info-meta" id="infoMeta">孵化你的第一只宠物</div>
+          <div class="info-stats" id="infoStats"></div>
+        </aside>
+
+        <!-- 掌机 -->
+        <div class="console">
+          <div class="brand-row">
+            <span class="brand">PIXEL PET</span>
+            <span class="clock" id="clock">----&#45;&#45;&#45;&#45; --:--</span>
+            <span class="led" id="led"><i></i><span>READY</span></span>
+          </div>
+
+          <div class="screen-bezel">
+            <i class="screw tl"></i><i class="screw tr"></i>
+            <i class="screw bl"></i><i class="screw br"></i>
+            <div class="screen">
+              <canvas id="lcd" width="640" height="608"></canvas>
+              <div class="hud" id="hud">
+                <div class="bubble" id="bubble" hidden></div>
+                <div class="panel" id="panel" hidden></div>
+              </div>
+              <!-- 一排交互按钮移入屏幕底部（陆地活动区在其上方） -->
+              <div class="dock" id="dock"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 历史记录栏：模拟器下方，与顶部信息栏同宽高，显示最近 3 条存档 -->
+        <section class="history-bar shell-card" id="historyBar">
+          <div class="history-bar-head">历史记录</div>
+          <div class="history-bar-list" id="historyBarList"></div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="./src/pet.ts"></script>
+  </body>
+</html>

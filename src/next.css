@@ -1,0 +1,29 @@
+/* "接下来"面板：紧凑一行，纯百分比，无进度条，跟随主题 */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  font: 12px/var(--nt-line-height, 1.5) var(--nt-font, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif);
+  color: var(--nt-text);
+}
+.next {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 10px;
+  padding: 2px 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.next .np { font-weight: 700; font-size: 13px; flex-shrink: 0; }
+.next .meta { color: var(--nt-text-variant); font-size: 11px; flex-shrink: 0; }
+.next .stats { display: inline-flex; gap: 10px; flex-shrink: 0; }
+.next .kv { display: inline-flex; align-items: baseline; gap: 3px; font-size: 11px; }
+.next .kv .k { color: var(--nt-text-variant); }
+.next .kv b { font-weight: 600; }
+.next .status { margin-left: auto; font-weight: 600; font-size: 11px; flex-shrink: 0; }
+@media (max-width: 720px) {
+  .next { flex-wrap: wrap; gap: 4px 10px; white-space: normal; }
+  .next .status { margin-left: 0; }
+}
