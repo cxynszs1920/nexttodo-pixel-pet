@@ -1,0 +1,47 @@
+{
+  "name": {
+    "zh": "电子宠物(简单版)",
+    "en": "Pixel Pet (Lite)"
+  },
+  "description": {
+    "zh": "经典像素风电子宠物(简单版)：喂养、玩耍、进化、小游戏与弹窗提醒",
+    "en": "A classic pixel pet (Lite): feed, play, evolve, mini-games and popup reminders"
+  },
+  "author": {
+    "name": "cxynszs1920"
+  },
+  "version": "2.3.0",
+  "api": "1.3",
+  "categories": [
+    "tool",
+    "habit"
+  ],
+  "icon": "icon.svg",
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "permissions": [
+    "notify"
+  ],
+  "pages": [
+    {
+      "id": "pet",
+      "title": {
+        "zh": "电子宠物",
+        "en": "Pixel Pet"
+      },
+      "icon": "icon.svg",
+      "file": "index.html"
+    }
+  ],
+  "panels": [
+    {
+      "id": "pet-stats",
+      "at": "next",
+      "file": "next.html"
+    }
+  ],
+  "settings": "settings.html",
+  "background": "background.html"
+}
